@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 هدية الكريسماس لنـــــــدى 💖</title>
+    <style>
+        /* ------------------ تصميم CSS ------------------ */
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f7e8ec; /* لون خلفية وردي فاتح */
+            overflow: hidden; /* لإخفاء أشرطة التمرير بسبب الثلج */
+            position: relative; /* لتأثير الثلج */
+        }
+        .container {
+            width: 90%;
+            max-width: 400px;
+            padding: 40px 30px;
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10; /* ليظهر فوق الثلج */
+        }
+        h2 {
+            color: #d81b60; /* لون وردي داكن */
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+        .lock-icon {
+            font-size: 3em;
+            color: #d81b60;
+            margin-bottom: 10px;
+        }
+        input[type="password"] {
+            width: calc(100% - 20px);
+            padding: 12px 10px;
+            margin: 15px 0;
+            border: 2px solid #ffc1e3;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1em;
+            text-align: center;
+        }
+        button {
+            background-color: #ff4081; /* لون زر الدخول الوردي */
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #d81b60;
+        }
+        #gift-message {
+            display: none; /* إخفاء رسالة الهدية في البداية */
+            padding: 20px;
+            background-color: #fff9e0;
+            border: 1px dashed #ff4081;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+        #gift-message h3 {
+            color: #2e7d32; /* لون أخضر للكريسماس */
+            margin-top: 0;
+        }
+        #gift-message p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #555;
+        }
+        .message-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        /* كود الثلج */
+        .snow {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            z-index: 0;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="christmas-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+        متصفحك لا يدعم عنصر الصوت.
+    </audio>
+
+    <div id="login-screen" class="container">
+        <div class="lock-icon">🔒</div>
+        <h2>أدخل كلمة المرور لفتح هديتك</h2>
+        <input type="password" id="password-input" placeholder="اكتب كلمة المرور هنا..." required>
+        <button onclick="checkPassword()">دخول</button>
+        <p style="font-size: 0.8em; color: #888; margin-top: 15px;">انقر على القلب 💖</p>
+    </div>
+
+    <div id="gift-message" class="container">
+        <div class="lock-icon">🎁</div>
+        <h2>🎉 مفاجأة الكريسماس لك! 🎉</h2>
+
+        <img src="https://picsum.photos/400/200?random=1" alt="صورة خاصة" class="message-image">
+
+        <p><strong>إلى حبيبتي وروح قلبي [نـــــــدى مرات مروان❤❤🫂]،</strong></p>
+        <p>ڪل سنه ونتي جنبي👫🏻❤
+        ڪل سنه ونتي حياتي🌏❤
+        ڪل سنه وانتي احسن من الاول🙏🏼♥
+        ڪل سنه وانتي قرفاني ف عيشتي كداا😂😂❤🥺
+        ڪل سنه واحنا حباايب وبنموت ف بعض🫂🥺❤❤
+        ڪل سنه واحنا لازقين ف بعض💋❤🥺🫂
+        Happy New Year 💗💗.</p>
+        <p style="color: #d81b60; font-weight: bold; font-size: 1.2em;">ربنا يرزقك ويشفيكي ويعافيكي ويسترها عليكي ويجعلها سنه سعيده بأذن الله ويجمعنا مع بعض ف بيت واحد ع خير يااااارب🤲🏼🤲🏼❤❤🥺</p>
+        <p>مع خالص حبي،<br>[ابنك وابوڪي وصاحبك وحبيبك وشريك عمرك وحب حياتك]</p>
+    </div>
+
+    <script>
+        // دالة إنشاء الثلج (لإضافة الجو الشتوي)
+        function createSnowflake() {
+            const snow = document.createElement('div');
+            snow.classList.add('snow');
+            
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = Math.random() * 3 + 2 + 's';
+            snow.style.animationDelay = Math.random() + 's';
+            snow.style.width = snow.style.height = Math.random() * 5 + 5 + 'px';
+            
+            document.body.appendChild(snow);
+            
+            setTimeout(() => {
+                snow.remove();
+            }, 5000);
+        }
+
+        setInterval(createSnowflake, 100); 
+
+        function checkPassword() {
+            // كلمة المرور الخاصة بك
+            const correctPass = "1042020"; 
+            
+            const userPass = document.getElementById('password-input').value;
+            const loginScreen = document.getElementById('login-screen');
+            const giftMessage = document.getElementById('gift-message');
+            const music = document.getElementById('christmas-music'); // تحديد عنصر الموسيقى
+
+            if (userPass === correctPass) {
+                // إخفاء شاشة الدخول وإظهار الهدية
+                loginScreen.style.display = 'none';
+                giftMessage.style.display = 'block';
+
+                // تشغيل الموسيقى
+                music.play().catch(error => {
+                    console.log("لم يتم تشغيل الموسيقى تلقائيًا:", error);
+                });
+
+            } else {
+                alert('كلمة المرور خاطئة. يرجى المحاولة مرة أخرى.');
+                document.getElementById('password-input').value = ''; 
+            }
+        }
+    </script>
+
+</body>
+</html>
